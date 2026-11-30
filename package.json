@@ -1,0 +1,37 @@
+{
+  "name": "yejian-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/api.test.mjs",
+    "test:e2e": "node tests/browser.mjs",
+    "format": "prettier --write src server tests vite.config.js index.html package.json docs CLAUDE.md",
+    "check": "prettier --check src server tests vite.config.js index.html package.json docs CLAUDE.md",
+    "test:accounts": "node tests/accounts.mjs"
+  },
+  "dependencies": {
+    "@tiptap/extension-placeholder": "^3.11.0",
+    "@tiptap/extension-task-item": "^3.11.0",
+    "@tiptap/extension-task-list": "^3.11.0",
+    "@tiptap/react": "^3.11.0",
+    "@tiptap/starter-kit": "^3.11.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sanitize-html": "^2.17.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "playwright": "^1.56.1",
+    "prettier": "^3.10.1",
+    "vite": "^6.4.1"
+  }
+}

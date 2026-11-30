@@ -1,0 +1,32 @@
+[Unit]
+Description=Yejian Notes workspace
+After=network.target
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/data/workspace/folio-notes
+Environment=NODE_ENV=production
+Environment=PORT=4310
+ExecStart=/usr/local/bin/node /data/workspace/folio-notes/server/index.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/data/workspace/folio-notes/var
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=512M
+CPUQuota=150%
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=yejian-notes
+
+[Install]
+WantedBy=multi-user.target
